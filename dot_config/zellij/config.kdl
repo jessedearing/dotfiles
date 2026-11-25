@@ -5,6 +5,7 @@
 keybinds clear-defaults=true {
     locked {
         bind "Ctrl a" { SwitchToMode "normal"; }
+        bind "Ctrl \[" { Write "1b" }   // forward ESC byte directly
     }
     normal {
       bind "a" {
