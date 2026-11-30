@@ -178,3 +178,11 @@ eval $(thefuck --alias)
 if which mise &> /dev/null; then
   eval "$(mise activate zsh)"
 fi
+
+# bun
+if [ -s "$HOME/.bun/_bun"]; then
+  source "$HOME/.bun/_bun"
+
+  export BUN_INSTALL="$HOME/.bun"
+  export PATH="$BUN_INSTALL/bin:$PATH"
+fi
