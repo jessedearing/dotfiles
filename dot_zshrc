@@ -180,7 +180,7 @@ if which mise &> /dev/null; then
 fi
 
 # bun
-if [ -s "$HOME/.bun/_bun"]; then
+if [ -s "$HOME/.bun/_bun" ]; then
   source "$HOME/.bun/_bun"
 
   export BUN_INSTALL="$HOME/.bun"
