@@ -1,24 +1,41 @@
 #!/usr/bin/env bash
-# Copy the URL(s) handed to us by the desktop launcher into the clipboard,
-# then pop a notification so it is obvious what ended up there.
-set -euo pipefail
+# mailto/http handler: copy the URI(s) into the clipboard, notify best-effort.
+set -uo pipefail # deliberately no -e
+
+notify() { # never fatal, never noisy
+  command -v notify-send >/dev/null 2>&1 || return 0
+  notify-send --transient -a "URL to clipboard" -- "$@" 2>/dev/null || true
+}
 
 if [ "$#" -eq 0 ]; then
-  notify-send "URL to clipboard" "No URL was provided."
+  notify "URL to clipboard" "No URL was provided."
   exit 1
 fi
 
-urls=$(printf '%s\n' "$@")
+have() { command -v "$1" >/dev/null 2>&1; }
 
-if [ -n "${WAYLAND_DISPLAY:-}" ] && command -v wl-copy >/dev/null 2>&1; then
-  printf '%s' "$urls" | wl-copy
-elif command -v xclip >/dev/null 2>&1; then
-  printf '%s' "$urls" | xclip -selection clipboard
-elif command -v xsel >/dev/null 2>&1; then
-  printf '%s' "$urls" | xsel --clipboard --input
-else
-  notify-send "URL to clipboard" "No clipboard tool found (wl-copy/xclip/xsel)."
+set_clip() { # stdin -> clipboard, returns non-zero if it didn't stick
+  if [ -n "${WAYLAND_DISPLAY:-}" ] && have wl-copy; then
+    wl-copy --type text/plain
+  elif have xclip; then
+    xclip -selection clipboard -in
+  elif have xsel; then
+    xsel --clipboard --input
+  else
+    return 127
+  fi
+}
+
+rc=0
+if ! printf '%s\n' "$@" | set_clip; then
+  rc=$?
+  if [ "$rc" -eq 127 ]; then
+    notify "URL to clipboard" "No clipboard tool found (wl-copy/xclip/xsel)."
+  else
+    notify "URL to clipboard" "Could not set the clipboard (see console)."
+  fi
   exit 1
 fi
 
-notify-send -e "URL copied to clipboard" "$urls"
+notify "URL copied to clipboard" "$(printf '%s\n' "$@")"
+exit 0
