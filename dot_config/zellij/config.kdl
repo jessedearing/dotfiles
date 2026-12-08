@@ -305,7 +305,7 @@ web_client {
 // Choose the theme that is specified in the themes section.
 // Default: default
 // 
-theme "tokyo-night"
+theme "tokyo-night-dark"
  
 // Theme to use when the host terminal reports a dark color palette.
 // Requires `theme_light` to also be set; otherwise `theme` is used.
@@ -561,12 +561,12 @@ scrollback_editor "zellij_editor"
 // Whether to show tips on startup
 // Default: true
 // 
-// show_startup_tips false
+show_startup_tips false
  
 // Whether to show release notes on first version run
 // Default: true
 // 
-// show_release_notes false
+show_release_notes false
  
 // Whether to enable mouse hover effects and pane grouping functionality
 // default is true
@@ -660,3 +660,6 @@ scrollback_editor "zellij_editor"
 //   - "off" (do not forward notifications to the host terminal)
 // 
 // host_notification_protocol "auto"
+terminal {
+  font "MonoLisa Variable"
+}
