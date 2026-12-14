@@ -7,6 +7,7 @@ vim.g.snips_author = "Jesse Dearing"
 opt.ruler = true
 opt.mouse = "a"
 opt.colorcolumn = "80"
+opt.title = true
 if vim.env.SSH_TTY then
 	local function paste()
 		return vim.split(vim.fn.getreg(""), "\n")
