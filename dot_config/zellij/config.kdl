@@ -285,7 +285,8 @@ load_plugins {
     zellij:link
 }
 web_client {
-    font "monospace"
+    font "MonoLisa"
+    font_size 12
 }
  
 // Use a simplified UI without special fonts (arrow glyphs)
